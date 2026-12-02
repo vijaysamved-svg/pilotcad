@@ -1,0 +1,34 @@
+[package]
+name = "pilotcad-cli"
+description = "PilotCAD command-line tool: info, convert, run scripts, export, commands, MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "pilotcad_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pilotcad-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotcad-engine = { workspace = true }
+pilotcad-io = { workspace = true }
+pilotcad-mcp = { workspace = true }
+pilotcad-render = { workspace = true }
+clap = { workspace = true }
+same-file = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# Shell completions and man pages (examples/man-and-completions.rs, for the Linux packages); not
+# in the binary.
+clap_complete = { workspace = true }
+clap_mangen = { workspace = true }

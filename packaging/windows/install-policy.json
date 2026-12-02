@@ -1,0 +1,56 @@
+{
+  "id": "pilotcad",
+  "name": "PilotCAD",
+  "upgradeCode": "119D7D76-0167-4A9E-8F37-09DA0235F68E",
+  "sources": [
+    "pilotcad.wxs"
+  ],
+  "icon": "assets/app-icon/pilotcad.ico",
+  "localization": [],
+  "extensions": [
+    "UI"
+  ],
+  "payloads": [
+    "pilotcad-cli.exe",
+    "pilotcad.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\pilotcad.exe",
+      "",
+      "[#PilotcadExe]"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotcad.exe\\shell\\open\\command",
+      "",
+      "\"[#PilotcadExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.dxf\\OpenWithProgids",
+      "PilotCAD.Drawing",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.dwg\\OpenWithProgids",
+      "PilotCAD.Drawing",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotCAD.Drawing\\shell\\open\\command",
+      "",
+      "\"[#PilotcadExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Learning Machines LLC\\PilotCAD",
+      "DesktopShortcut",
+      "1"
+    ]
+  ],
+  "mode": "dualScope"
+}
