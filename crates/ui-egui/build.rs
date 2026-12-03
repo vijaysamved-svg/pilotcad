@@ -65,7 +65,7 @@ fn verify_checkout(projected: &str) -> Result<(), String> {
     if !dir.is_absolute() {
         return Err("CRAFT_I18N_DIR must be an absolute path".to_string());
     }
-    let catalog = dir.join("locales/zh-hans/pilotcad.tsv");
+    let catalog = dir.join("locales/zh-hans/cadcraft.tsv");
     println!("cargo::rerun-if-changed={}", catalog.display());
     let source = std::fs::read_to_string(&catalog).map_err(|e| format!("reading {}: {e}", catalog.display()))?;
     let mut rows = source.lines().filter(|row| row.strip_prefix('\t').is_some_and(|rest| rest.split('\t').next() == Some(SHARED_ZH_KEY)));
