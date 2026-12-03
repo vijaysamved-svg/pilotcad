@@ -20,11 +20,13 @@ pub struct Runtime {
     check_requested: bool,
     /// The current result was already written to the command history.
     result_echoed: bool,
+    /// DeskPilot Studio: online checks are off unless a build turns this on (tests do).
+    pub(crate) online: bool,
 }
 
 impl Default for Runtime {
     fn default() -> Self {
-        Self { updater: Updater::new(&crate::UPDATE_APP, VERSION), enabled: false, check_requested: false, result_echoed: false }
+        Self { updater: Updater::new(&crate::UPDATE_APP, VERSION), enabled: false, check_requested: false, result_echoed: false, online: false }
     }
 }
 
@@ -49,9 +51,11 @@ fn checks_at_start(app: &CadApp) -> bool {
 
 /// Start the checks and collect the answers.
 pub fn tick(app: &mut CadApp, ctx: &egui::Context) {
-    let at_start = checks_at_start(app) && false; // DeskPilot Studio: no online update check
+    let at_start = checks_at_start(app) && app.updates_rt.online;
     let rt = &mut app.updates_rt;
-    rt.check_requested = false; // DeskPilot Studio: PilotCAD is updated with the Studio
+    if !rt.online {
+        rt.check_requested = false; // DeskPilot Studio: PilotCAD is updated with the Studio, never online
+    }
     if std::mem::take(&mut rt.check_requested) {
         rt.updater.check_now();
     } else if at_start {
@@ -186,6 +190,7 @@ mod tests {
             repo: String::new(),
         };
         app.updates_rt.updater = Updater::ready_for_tests(&crate::UPDATE_APP, VERSION, release, || Ok(()));
+        app.updates_rt.online = true; // the machinery, enabled on purpose (off in DeskPilot Studio)
         app
     }
 
