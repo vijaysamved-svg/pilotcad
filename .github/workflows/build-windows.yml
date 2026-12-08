@@ -43,6 +43,7 @@ jobs:
         run: |
           echo "CRAFT_I18N_DIR=$GITHUB_WORKSPACE/craft-i18n" >> "$GITHUB_ENV"
           echo "CRAFT_I18N_REQUIRED=1" >> "$GITHUB_ENV"
+          python .github/rebrand-catalogs.py craft-i18n
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build
@@ -92,6 +93,7 @@ jobs:
         run: |
           echo "CRAFT_I18N_DIR=$GITHUB_WORKSPACE/craft-i18n" >> "$GITHUB_ENV"
           echo "CRAFT_I18N_REQUIRED=1" >> "$GITHUB_ENV"
+          python .github/rebrand-catalogs.py craft-i18n
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
