@@ -1382,7 +1382,7 @@ dependencies = [
 [[package]]
 name = "craft-appkit"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "block2 0.6.2",
  "objc2-app-kit 0.3.2",
@@ -1392,7 +1392,7 @@ dependencies = [
 [[package]]
 name = "craft-atomic"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "rustix 1.1.6",
 ]
@@ -1400,7 +1400,7 @@ dependencies = [
 [[package]]
 name = "craft-behavior"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "accesskit",
  "bitflags 2.13.2",
@@ -1418,7 +1418,7 @@ dependencies = [
 [[package]]
 name = "craft-cloud-ui"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "egui",
 ]
@@ -1426,12 +1426,12 @@ dependencies = [
 [[package]]
 name = "craft-codepage"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 
 [[package]]
 name = "craft-csv"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -1439,7 +1439,7 @@ dependencies = [
 [[package]]
 name = "craft-dds"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "rayon",
 ]
@@ -1447,7 +1447,7 @@ dependencies = [
 [[package]]
 name = "craft-docpath"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "serde",
 ]
@@ -1455,7 +1455,7 @@ dependencies = [
 [[package]]
 name = "craft-dwg"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "acadrust 0.6.6 (registry+https://github.com/rust-lang/crates.io-index)",
  "log",
@@ -1464,7 +1464,7 @@ dependencies = [
 [[package]]
 name = "craft-dxf"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-codepage",
  "encoding_rs",
@@ -1476,7 +1476,7 @@ dependencies = [
 [[package]]
 name = "craft-font-catalog"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "harfrust 0.13.3",
  "kurbo",
@@ -1490,12 +1490,12 @@ dependencies = [
 [[package]]
 name = "craft-fonts-build"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 
 [[package]]
 name = "craft-host"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "bitflags 2.13.2",
  "craft-i18n",
@@ -1508,7 +1508,7 @@ dependencies = [
 [[package]]
 name = "craft-i18n"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "chrono",
  "fixed_decimal",
@@ -1536,7 +1536,7 @@ dependencies = [
 [[package]]
 name = "craft-image-codecs"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-dds",
  "craft-jpeg",
@@ -1563,7 +1563,7 @@ dependencies = [
 [[package]]
 name = "craft-jpeg"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -1571,7 +1571,7 @@ dependencies = [
 [[package]]
 name = "craft-jsonrpc"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "serde_json",
 ]
@@ -1579,7 +1579,7 @@ dependencies = [
 [[package]]
 name = "craft-keymap"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-host",
  "craft-i18n",
@@ -1594,7 +1594,7 @@ dependencies = [
 [[package]]
 name = "craft-mcp"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-jsonrpc",
  "serde_json",
@@ -1603,7 +1603,7 @@ dependencies = [
 [[package]]
 name = "craft-metadata"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "brotli-decompressor 6.3.2",
  "chrono",
@@ -1615,7 +1615,7 @@ dependencies = [
 [[package]]
 name = "craft-mime"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "chrono",
  "craft-codepage",
@@ -1625,7 +1625,7 @@ dependencies = [
 [[package]]
 name = "craft-nightly"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8945bdb09b36245a1d442438ce8876377ef430d0#8945bdb09b36245a1d442438ce8876377ef430d0"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=771b18d5e8fb1ed6866ee580c4891a96a184b6a6#771b18d5e8fb1ed6866ee580c4891a96a184b6a6"
 dependencies = [
  "uds_windows",
  "winsafe",
@@ -1634,7 +1634,7 @@ dependencies = [
 [[package]]
 name = "craft-pdf"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "hayro-interpret",
  "hayro-syntax",
@@ -1646,7 +1646,7 @@ dependencies = [
 [[package]]
 name = "craft-platform"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "async-channel",
  "async-io",
@@ -1677,7 +1677,7 @@ dependencies = [
 [[package]]
 name = "craft-quit"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "dispatch2",
  "egui",
@@ -1690,7 +1690,7 @@ dependencies = [
 [[package]]
 name = "craft-settings"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-atomic",
  "craft-host",
@@ -1707,12 +1707,12 @@ dependencies = [
 [[package]]
 name = "craft-shx"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 
 [[package]]
 name = "craft-svg"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-xml",
  "flate2",
@@ -1729,7 +1729,7 @@ dependencies = [
 [[package]]
 name = "craft-theme"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "bitflags 2.13.2",
  "craft-tracked",
@@ -1744,7 +1744,7 @@ dependencies = [
 [[package]]
 name = "craft-tiff"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -1754,12 +1754,12 @@ dependencies = [
 [[package]]
 name = "craft-tracked"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 
 [[package]]
 name = "craft-ui"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-cloud-ui",
  "craft-ui-canvas",
@@ -1773,7 +1773,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-canvas"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-behavior",
  "craft-i18n",
@@ -1789,7 +1789,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-contract"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "accesskit",
  "craft-behavior",
@@ -1827,7 +1827,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-macros"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -1838,7 +1838,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-panels"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-behavior",
  "craft-host",
@@ -1856,7 +1856,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-patterns"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-behavior",
  "craft-host",
@@ -1877,7 +1877,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-shell"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-behavior",
  "craft-host",
@@ -1897,7 +1897,7 @@ dependencies = [
 [[package]]
 name = "craft-ui-widgets"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-behavior",
  "craft-host",
@@ -1916,7 +1916,7 @@ dependencies = [
 [[package]]
 name = "craft-update"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "chrono",
  "craft-host",
@@ -1945,7 +1945,7 @@ dependencies = [
 [[package]]
 name = "craft-web-api"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "js-sys",
  "serde_json",
@@ -1956,7 +1956,7 @@ dependencies = [
 [[package]]
 name = "craft-web-host"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-host",
  "craft-platform",
@@ -1968,7 +1968,7 @@ dependencies = [
 [[package]]
 name = "craft-win32"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "winsafe",
 ]
@@ -1976,7 +1976,7 @@ dependencies = [
 [[package]]
 name = "craft-window"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "craft-appkit",
  "craft-atomic",
@@ -2000,7 +2000,7 @@ dependencies = [
 [[package]]
 name = "craft-xml"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "quick-xml 0.41.0",
  "serde",
@@ -3164,7 +3164,7 @@ checksum = "9f4d0e94ddd48749f06bbe4e5389fb9799a0c45bcaf00495042076ef05e3241a"
 [[package]]
 name = "hayro-cmap"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "brotli",
  "hayro-postscript",
@@ -3173,7 +3173,7 @@ dependencies = [
 [[package]]
 name = "hayro-interpret"
 version = "0.7.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "bitflags 2.13.2",
  "hayro-cmap",
@@ -3191,7 +3191,7 @@ dependencies = [
 [[package]]
 name = "hayro-jbig2"
 version = "0.3.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "fearless_simd",
  "hayro-ccitt",
@@ -3209,12 +3209,12 @@ dependencies = [
 [[package]]
 name = "hayro-postscript"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 
 [[package]]
 name = "hayro-syntax"
 version = "0.7.2"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "flate2",
  "hayro-ccitt",
@@ -3841,7 +3841,7 @@ dependencies = [
 [[package]]
 name = "krilla"
 version = "0.8.2"
-source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
+source = "git+https://github.com/vijaysamved-svg/pilot-libs?rev=c32ef23f18b1964327c35d206a976cdb5e0f037c#c32ef23f18b1964327c35d206a976cdb5e0f037c"
 dependencies = [
  "base64 0.22.1",
  "bumpalo",
