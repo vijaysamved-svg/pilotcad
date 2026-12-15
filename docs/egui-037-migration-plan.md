@@ -17,7 +17,7 @@ contents and validation results are shown; nothing in this document grants that 
 Every future host build/test and owned-VM command goes through
 `maintenance/task.py run/status/finish` with its own task, source and evidence.
 
-Scope: the `storytold/pilotcad` checkout at
+Scope: the `vijaysamved-svg/pilotcad` checkout at
 `/home/codex/work/CraftApps/egui037-migration-20261022/pilotcad` only. The shared
 `storytold/egui` fork, `storytold/winit`, `storytold/craft-libs` and the sibling apps
 are dependencies and hand-off points, not repositories changed by this plan.
@@ -1404,7 +1404,7 @@ evidence, and do not run these commands in this planning task.
 
 The user clarified that reviewed plans remain local and implementation proceeds before publication. The earlier requirement to publish/land this plan first is superseded; pushes and PR publication still require explicit approval.
 
-Canonical `storytold/pilotcad` `main` now resolves to `f043540d13dac03ce895a96c78a8349f3e40bd5b`. The owned checkout was fast-forwarded to this revision. Earlier baseline SHAs and line anchors above are retained as historical review evidence; use this new revision and its exact lockfile for current-main integration and paired measurements. The original refs remain reachable.
+Canonical `vijaysamved-svg/pilotcad` `main` now resolves to `f043540d13dac03ce895a96c78a8349f3e40bd5b`. The owned checkout was fast-forwarded to this revision. Earlier baseline SHAs and line anchors above are retained as historical review evidence; use this new revision and its exact lockfile for current-main integration and paired measurements. The original refs remain reachable.
 
 Preserve browser page zoom; test canvas pinch routing because this page does not add PilotDesign touch-action:none.
 

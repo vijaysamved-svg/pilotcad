@@ -7,7 +7,7 @@
 //! (`App::raw_input_hook`), so the app and egui's own widgets follow it as they follow macOS and
 //! Windows.
 //!
-//! Ported from PilotPDF (storytold/pilotpdf#881).
+//! Ported from PilotPDF (storytold/pdfcraft#881).
 
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
 use std::time::Duration;

@@ -28,10 +28,10 @@
   <launchable type="desktop-id">com.deskpilot.pilotcad.desktop</launchable>
   <icon type="stock">com.deskpilot.pilotcad</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
-  <url type="homepage">https://github.com/storytold/cadcraft</url>
-  <url type="bugtracker">https://github.com/storytold/cadcraft/issues</url>
-  <url type="help">https://github.com/storytold/cadcraft</url>
-  <url type="contact">https://github.com/storytold</url>
+  <url type="homepage">https://github.com/vijaysamved-svg/pilotcad</url>
+  <url type="bugtracker">https://github.com/vijaysamved-svg/pilotcad/issues</url>
+  <url type="help">https://github.com/vijaysamved-svg/pilotcad</url>
+  <url type="contact">https://github.com/vijaysamved-svg</url>
   <categories>
     <category>Graphics</category>
     <category>Engineering</category>
@@ -50,7 +50,7 @@
     <screenshot type="default">
       <caption>A mechanical part drawing with dimensions, hatching and layers</caption>
       <caption xml:lang="ru">Чертёж механической детали с размерами, штриховкой и слоями</caption>
-      <image>https://raw.githubusercontent.com/storytold/pilotcad/main/docs/images/ui-bracket.png</image>
+      <image>https://raw.githubusercontent.com/vijaysamved-svg/pilotcad/main/docs/images/ui-bracket.png</image>
     </screenshot>
   </screenshots>
   <branding>

@@ -13,8 +13,8 @@
 
     <Icon Id="PilotcadIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="PilotcadIcon.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/storytold/cadcraft" />
-    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/storytold/cadcraft" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/vijaysamved-svg/pilotcad" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/vijaysamved-svg/pilotcad" />
     <Property Id="ARPHELPLINK" Value="https://github.com/storytold" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
