@@ -3,6 +3,10 @@
 <h1 align="center">PilotCAD</h1>
 <p align="center"><b>2D CAD drafting: drawing and editing tools, layers, dimensions and DXF/DWG.</b><br>Part of <b>DeskPilot Studio</b>, the one dashboard for every creative and office tool.</p>
 
+<p align="center"><img src="docs/deskpilot/screenshot.png" alt="PilotCAD running on Windows" width="900"></p>
+
+*PilotCAD built from this repository and running on Windows (our own screenshot).*
+
 ## What it is
 
 PilotCAD is one of the engines of **DeskPilot Studio**. In the Studio it backs the **3D (2D CAD)** editor: the Studio's
