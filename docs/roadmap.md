@@ -36,7 +36,7 @@ dialog and preview (#824, #818, #525, #410, #160, #186).
 What a drafter needs before PilotCAD can be tried on real work. PilotCAD is **pre-alpha** because five
 of the six rows fail. Revised on 2026-11-19 from user reports: of the issues open or closed in the
 last 30 days, about 525 describe the reporter's own drawings, hardware or workflow (98 of them relayed
-from Discord), and the ones that name a platform name Windows 135 times, Linux 57, macOS 36 and the
+from users), and the ones that name a platform name Windows 135 times, Linux 57, macOS 36 and the
 web build 14. Main platform: Windows; macOS, Linux, FreeBSD and the web build stay supported. The
 evidence has limits: there is no telemetry, and someone whose copy never starts rarely files an issue.
 

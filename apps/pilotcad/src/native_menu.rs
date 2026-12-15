@@ -55,7 +55,6 @@ impl NativeMenu {
         let mut counter = 0usize;
         let app_menu = Submenu::new("PilotCAD", true);
         let about = MenuItem::with_id("cc-about", i18n::tr(language, "About PilotCAD"), true, None);
-        let discord = MenuItem::with_id("cc-discord", i18n::tr(language, "Join the DeskPilot Discord…"), true, None);
         let predefined = vec![
             ("Services", PredefinedMenuItem::services(Some(i18n::tr(language, "Services")))),
             ("Hide PilotCAD", PredefinedMenuItem::hide(Some(i18n::tr(language, "Hide PilotCAD")))),
@@ -64,7 +63,7 @@ impl NativeMenu {
         ];
         // The Mac place for preferences: PilotCAD ▸ Settings… (⌘,) opens the Options dialog.
         let settings = MenuItem::with_id("cc-settings", i18n::tr(language, "Settings..."), true, accel("Cmd+Comma"));
-        let _ = app_menu.append_items(&[&about, &discord, &PredefinedMenuItem::separator(), &settings, &PredefinedMenuItem::separator()]);
+        let _ = app_menu.append_items(&[&about, &PredefinedMenuItem::separator(), &settings, &PredefinedMenuItem::separator()]);
         for (label, item) in &predefined {
             let _ = app_menu.append(item);
             if ["Services", "Show All"].contains(label) {
@@ -74,7 +73,6 @@ impl NativeMenu {
         let quit = MenuItem::with_id(craft_quit::QUIT_MENU_ID, i18n::tr(language, "Quit PilotCAD"), true, accel("Cmd+Q"));
         let _ = app_menu.append(&quit);
         items.insert("cc-about".into(), ("ui.dialog.about".into(), "About PilotCAD".into(), about));
-        items.insert("cc-discord".into(), ("ui.discord".into(), "Join the DeskPilot Discord…".into(), discord));
         items.insert("cc-settings".into(), ("options".into(), "Settings...".into(), settings));
         let _ = menu.append(&app_menu);
         for (title, entries) in menus::tree(app) {
@@ -116,17 +114,13 @@ impl NativeMenu {
         build(&sub, &menus::recent_entries(app), &mut self.items, &mut self.submenus, &mut self.counter, self.language);
     }
 
-    /// Drain queued menu events into commands (Discord opens externally), rebuild Open Recent, retranslate on a language change and refresh enablement when 300 ms have elapsed.
+    /// Drain queued menu events into commands, rebuild Open Recent, retranslate on a language change and refresh enablement when 300 ms have elapsed.
     pub fn poll(&mut self, app: &mut CadApp, ctx: &egui::Context) {
         while let Ok(ev) = self.events.try_recv() {
             if craft_quit::on_menu_event(ctx, ev.id.as_ref()) {
                 ctx.request_repaint();
             } else if let Some((cmd, _, _)) = self.items.get(ev.id.as_ref()) {
-                if cmd == "ui.discord" {
-                    // DeskPilot Studio: no Discord link (macOS app menu).
-                } else {
-                    menus::activate_native(app, ctx, &cmd.clone());
-                }
+                menus::activate_native(app, ctx, &cmd.clone());
                 ctx.request_repaint();
             }
         }
