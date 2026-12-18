@@ -26,24 +26,12 @@ jobs:
       - name: Fonts the app builds in (the font pack upstream pins; build time only)
         uses: actions/checkout@v5
         with:
-          repository: storytold/craft-fonts
+          repository: vijaysamved-svg/craft-fonts
           ref: b076417b5880bd4154bd22f00695b1d28c6bea83
           path: craft-fonts
       - name: Point the build at the fonts
         shell: bash
         run: echo "CRAFT_FONTS_DIR=$GITHUB_WORKSPACE/craft-fonts" >> "$GITHUB_ENV"
-      - name: Language data the app builds in (spelling, hyphenation; the version this repo pins)
-        uses: actions/checkout@v5
-        with:
-          repository: storytold/craft-i18n
-          ref: 9fa32aecf2759cd61bb216a958df68da619798f3
-          path: craft-i18n
-      - name: Point the build at the language data
-        shell: bash
-        run: |
-          echo "CRAFT_I18N_DIR=$GITHUB_WORKSPACE/craft-i18n" >> "$GITHUB_ENV"
-          echo "CRAFT_I18N_REQUIRED=1" >> "$GITHUB_ENV"
-          python .github/rebrand-catalogs.py craft-i18n
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build
@@ -76,24 +64,12 @@ jobs:
       - name: Fonts the app builds in (the font pack upstream pins; build time only)
         uses: actions/checkout@v5
         with:
-          repository: storytold/craft-fonts
+          repository: vijaysamved-svg/craft-fonts
           ref: b076417b5880bd4154bd22f00695b1d28c6bea83
           path: craft-fonts
       - name: Point the build at the fonts
         shell: bash
         run: echo "CRAFT_FONTS_DIR=$GITHUB_WORKSPACE/craft-fonts" >> "$GITHUB_ENV"
-      - name: Language data the app builds in (spelling, hyphenation; the version this repo pins)
-        uses: actions/checkout@v5
-        with:
-          repository: storytold/craft-i18n
-          ref: 9fa32aecf2759cd61bb216a958df68da619798f3
-          path: craft-i18n
-      - name: Point the build at the language data
-        shell: bash
-        run: |
-          echo "CRAFT_I18N_DIR=$GITHUB_WORKSPACE/craft-i18n" >> "$GITHUB_ENV"
-          echo "CRAFT_I18N_REQUIRED=1" >> "$GITHUB_ENV"
-          python .github/rebrand-catalogs.py craft-i18n
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
