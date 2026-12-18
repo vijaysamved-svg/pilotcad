@@ -40,33 +40,16 @@ fn catalog_is_valid_and_preserves_placeholders_and_ellipses() {
     assert_eq!(tr("unknown", "Open"), "Open");
 }
 
+/// The Chinese interface is no longer offered: a saved "zh" follows the system language, and a
+/// Chinese system locale gets English.
 #[test]
-fn chinese_supplement_fills_only_missing_ordinary_labels() {
-    let (mut entries, _) = parse("\tExisting label\tlocal\nmenu\tExisting label\tlocal menu\n");
-    merge_ordinary_zh(&mut entries, "\tExisting label\tshared\n\tMissing label\tshared\nmenu\tIgnored label\tshared menu\n");
-    assert_eq!(entries.get(&("", "Existing label")).copied(), Some("local"));
-    assert_eq!(entries.get(&("menu", "Existing label")).copied(), Some("local menu"));
-    assert_eq!(entries.get(&("", "Missing label")).copied(), Some("shared"));
-    assert!(!entries.contains_key(&("menu", "Ignored label")));
-}
-
-#[test]
-fn installed_chinese_supplement_serves_ordinary_and_menu_lookups() {
-    const KEY: &str = "Construction Geometry";
-    let (projection, errors) = parse(include_str!("zh_shared.tsv"));
-    assert!(errors.is_empty(), "{errors:?}");
-    assert_eq!(projection.len(), 1);
-    let translated = projection[&("", KEY)];
-    assert_ne!(translated, KEY);
-    assert_eq!(tr("zh", KEY), translated);
-    assert_eq!(tr_menu("zh", KEY), translated);
-    with_language("zh", || {
-        assert_eq!(t(KEY), translated);
-        assert_eq!(menu(KEY), translated);
-        assert_eq!(t("Construction Line"), "构造线");
-        assert_eq!(t("a future untranslated label"), "a future untranslated label");
-    });
-    assert_eq!(tr("en", KEY), KEY);
+fn chinese_is_not_offered() {
+    assert_eq!(Preference::parse("zh"), None);
+    assert_eq!(Preference::restore(Some("zh")), Preference::Auto);
+    assert_eq!(serde_json::from_str::<Preference>("\"zh\"").unwrap(), Preference::Auto);
+    assert_eq!(locale_language("zh-CN"), None);
+    assert_eq!(Preference::Auto.resolve(&["zh-CN".to_string()]), "en");
+    assert_eq!(tr("zh", "Construction Line"), "Construction Line");
 }
 
 /// A prompt with options is translated without its own "or": the command line adds the
@@ -75,7 +58,6 @@ fn installed_chinese_supplement_serves_ordinary_and_menu_lookups() {
 fn prompts_with_options_leave_or_to_the_command_line() {
     assert_eq!(format!("{}{}", tr("de", "Select polyline"), tr("de", " or [")), "Wählen Sie eine Polylinie oder [");
     assert_eq!(format!("{}{}", tr("ko", "Specify helix height"), tr("ko", " or [")), "나선 높이 지정 또는 [");
-    assert_eq!(format!("{}{}", tr("zh", "Enter delta length"), tr("zh", " or [")), "输入增量长度 或 [");
     assert_eq!(format!("{}{}", tr("vi", "Select polyline"), tr("vi", " or [")), "Chọn polyline hoặc [");
     assert_eq!(format!("{}{}", tr("vi", "Specify base radius"), tr("vi", " or [")), "Chỉ định bán kính đáy hoặc [");
 }
@@ -303,7 +285,6 @@ fn assert_additional_locale_aliases() {
         ("el", &["el", "el-GR", "el_GR.UTF-8", "EL-cy"]),
         ("ka", &["ka", "ka-GE", "ka_GE.UTF-8", "KA-ge", " ka-GE "]),
         ("ta", &["ta", "ta-IN", "ta_IN.UTF-8", "TA-in", " ta-LK ", "ta-SG", "ta_MY.UTF-8"]),
-        ("zh", &["zh", "zh-CN"]),
     ] {
         for tag in tags {
             assert_eq!(locale_language(tag), Some(code), "{tag}");
@@ -542,7 +523,7 @@ fn live_switch_translates_the_shell_without_mutating_drawing_or_automation() {
         assert_eq!(app.language(), shown);
     }
     // The general ui.set route saves the same preference and installs the same fonts.
-    for code in ["ko", "zh", "en"] {
+    for code in ["ko", "ar", "en"] {
         let (request, _) = crate::ControlRequest::new("ui.set", json!({ "interfaceLanguage": code }));
         let _ = crate::control::handle(&mut app, &ctx, &request);
         assert_eq!(app.ui.interface_language, Preference::parse(code).unwrap());
@@ -589,7 +570,7 @@ fn dialogs_render_in_every_language_and_keep_their_source_ids() {
 #[test]
 fn interface_fonts_cover_every_letter_in_each_catalog() {
     for language in translated() {
-        let extra_font = ["ko", "zh", "ar", "vi", "ka", "ta"].contains(&language.code);
+        let extra_font = ["ko", "ar", "vi", "ka", "ta"].contains(&language.code);
         if extra_font && !crate::theme::can_show(language.code) {
             continue;
         }
@@ -626,22 +607,12 @@ fn interface_fonts_cover_every_letter_in_each_catalog() {
     }
 }
 
-/// Chinese shows only with a font for it: an installed CJK font, or one this build embedded from
-/// craft-fonts (the web build has no system fonts). Without either the interface stays English
-/// instead of drawing boxes, and choosing it says why.
+/// Choosing the Chinese interface, no longer offered, is refused.
 #[test]
-fn chinese_needs_a_cjk_font() {
-    assert_eq!(locale_language("zh-CN"), Some("zh"));
+fn choosing_chinese_is_refused() {
     let mut app = CadApp::new(Session::new(), Services::default());
-    let r = app.run("ui.language", json!({"lang": "zh"})).unwrap();
-    assert_eq!(r["interfaceLanguage"], "zh");
-    let shown = crate::theme::can_show("zh");
-    assert_eq!(app.language(), if shown { "zh" } else { "en" });
-    assert_eq!(r["shown"], app.language());
+    assert!(app.run("ui.language", json!({"lang": "zh"})).is_err());
     assert!(crate::theme::can_show("uk") && crate::theme::can_show("en"));
-    if !shown {
-        assert!(app.status.as_ref().is_some_and(|(s, _)| s.contains("No Chinese font")));
-    }
 }
 
 #[test]
@@ -727,13 +698,6 @@ fn production_font_chain_covers_latin_and_shortcut_symbols() {
         }
         assert!(view.has_glyph(&egui::FontId::monospace(12.0), '\u{21e7}'), "U+21E7 shift symbol missing in Monospace");
     });
-}
-
-/// #1129: in Chinese every menu, submenu, command, tool palette and object-snap label is
-/// translated, so no menu shows English entries.
-#[test]
-fn chinese_menus_and_commands_are_fully_translated() {
-    assert_eq!(missing_commands_menus_tools_and_snap_labels("zh"), Vec::<String>::new());
 }
 
 /// Bosnian counts: 1, 21 `one`; 2–4, 22–24 (not 12–14) `few`; everything else `other`.

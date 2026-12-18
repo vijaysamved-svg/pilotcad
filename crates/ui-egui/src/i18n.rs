@@ -11,7 +11,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Preference {
     #[default]
-    #[serde(rename = "auto")]
+    // "zh" was a Chinese interface, no longer offered: a saved choice of it follows the system.
+    #[serde(rename = "auto", alias = "zh")]
     Auto,
     #[serde(rename = "en")]
     English,
@@ -33,8 +34,6 @@ pub enum Preference {
     Russian,
     #[serde(rename = "fr")]
     French,
-    #[serde(rename = "zh")]
-    Chinese,
     #[serde(rename = "it")]
     Italian,
     #[serde(rename = "ko")]
@@ -57,7 +56,7 @@ pub enum Preference {
     Tamil,
 }
 impl Preference {
-    pub const ALL: [Self; 22] = [
+    pub const ALL: [Self; 21] = [
         Self::Auto,
         Self::English,
         Self::Greek,
@@ -69,7 +68,6 @@ impl Preference {
         Self::Czech,
         Self::Russian,
         Self::French,
-        Self::Chinese,
         Self::Italian,
         Self::Korean,
         Self::Swedish,
@@ -121,7 +119,6 @@ impl Preference {
             Self::Czech => "cs",
             Self::Russian => "ru",
             Self::French => "fr",
-            Self::Chinese => "zh",
             Self::Italian => "it",
             Self::Korean => "ko",
             Self::Swedish => "sv",
@@ -148,7 +145,6 @@ impl Preference {
             Self::Czech => "Čeština",
             Self::Russian => "Русский",
             Self::French => "Français",
-            Self::Chinese => "简体中文",
             Self::Italian => "Italiano",
             Self::Korean => {
                 if crate::theme::shows_hangul(CURRENT.with(Cell::get)) {
@@ -212,7 +208,6 @@ impl Preference {
             Self::Czech => "cs",
             Self::Russian => "ru",
             Self::French => "fr",
-            Self::Chinese => "zh",
             Self::Italian => "it",
             Self::Korean => "ko",
             Self::Swedish => "sv",
@@ -239,7 +234,7 @@ pub struct Language {
     catalog: OnceLock<Catalog<'static>>,
 }
 
-pub static LANGUAGES: [Language; 21] = [
+pub static LANGUAGES: [Language; 20] = [
     Language { code: "en", name: "English", source: "", plural: plural_en, plural_forms: 2, catalog: OnceLock::new() },
     Language { code: "pl", name: "Polski", source: include_str!("i18n/pl.tsv"), plural: plural_pl, plural_forms: 3, catalog: OnceLock::new() },
     // Greek: one for exactly 1; other for zero and all other integer counts.
@@ -268,9 +263,6 @@ pub static LANGUAGES: [Language; 21] = [
     },
     // French integer plurals (CLDR `fr`): one (0, 1), other, the Portuguese rule.
     Language { code: "fr", name: "Français", source: include_str!("i18n/fr.tsv"), plural: plural_pt, plural_forms: 2, catalog: OnceLock::new() },
-    // Chinese has no grammatical plural: both `@plural` forms read the same. Its glyphs come from
-    // an installed CJK font (`theme::cjk_font`); without one the interface stays English.
-    Language { code: "zh", name: "简体中文", source: include_str!("i18n/zh.tsv"), plural: plural_en, plural_forms: 2, catalog: OnceLock::new() },
     // Italian integer plurals (CLDR `it`) follow the English rule: one (1), other.
     Language { code: "it", name: "Italiano", source: include_str!("i18n/it.tsv"), plural: plural_en, plural_forms: 2, catalog: OnceLock::new() },
     // Korean has one integer plural form and needs a Hangul-capable interface font.
@@ -352,24 +344,8 @@ fn parse(source: &str) -> (Catalog<'_>, Vec<String>) {
     (entries, errors)
 }
 
-fn merge_ordinary_zh<'a>(catalog: &mut Catalog<'a>, supplemental: &'a str) {
-    for ((context, key), value) in parse(supplemental).0 {
-        if context.is_empty() {
-            catalog.entry((context, key)).or_insert(value);
-        }
-    }
-}
-
 fn catalog(language: &str) -> Option<&'static Catalog<'static>> {
-    LANGUAGES.iter().find(|l| l.code == language && !l.source.is_empty()).map(|l| {
-        l.catalog.get_or_init(|| {
-            let mut entries = parse(l.source).0;
-            if l.code == "zh" {
-                merge_ordinary_zh(&mut entries, include_str!("i18n/zh_shared.tsv"));
-            }
-            entries
-        })
-    })
+    LANGUAGES.iter().find(|l| l.code == language && !l.source.is_empty()).map(|l| l.catalog.get_or_init(|| parse(l.source).0))
 }
 
 pub fn tr<'a>(language: &str, source: &'a str) -> &'a str {
